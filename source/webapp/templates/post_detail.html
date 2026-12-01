@@ -10,12 +10,23 @@
                 {% if post.author.profile.avatar %}
                     <img src="{{ post.author.profile.avatar.url }}" class="avatar avatar-sm" alt="{{ post.author.username }}">
                 {% endif %}
-                <span class="fw-semibold small">{{ post.author.username }}</span>
+                <a href="{% url 'accounts:detail' post.author.pk %}" class="fw-semibold text-dark text-decoration-none small">{{ post.author.username }}</a>
             </header>
             <div class="p-3 flex-grow-1 comments">
                 <p class="small"><span class="fw-semibold">{{ post.author.username }}</span> {{ post.description }}</p>
             </div>
             <div class="border-top p-3">
+                <div class="d-flex align-items-center gap-3 fs-4 mb-1">
+                    {% if is_liked %}
+                        <i class="bi bi-heart-fill text-danger" title="Вам нравится"></i>
+                    {% else %}
+                        <form action="{% url 'webapp:post_like' post.pk %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-link text-dark p-0 fs-4" title="Нравится"><i class="bi bi-heart"></i></button>
+                        </form>
+                    {% endif %}
+                    <i class="bi bi-chat"></i>
+                </div>
                 <p class="fw-semibold small mb-1">{{ post.likes_count }} отметок «Нравится»</p>
                 <p class="text-secondary text-uppercase mb-0" style="font-size: 0.65rem;">{{ post.created_at|date:'d.m.Y H:i' }}</p>
             </div>

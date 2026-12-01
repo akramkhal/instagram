@@ -9,6 +9,9 @@ class Post(models.Model):
     description = models.TextField(max_length=2000, verbose_name='Описание')
     likes_count = models.PositiveIntegerField(default=0, verbose_name='Лайков')
     comments_count = models.PositiveIntegerField(default=0, verbose_name='Комментариев')
+    liked_by = models.ManyToManyField(get_user_model(), related_name='liked_posts', blank=True,
+                                      verbose_name='Лайкнули')
+    liked_by = models.ManyToManyField(get_user_model(), related_name='liked_posts', blank=True)
     created_at = models.DateTimeField(auto_now_add=True, verbose_name='Дата создания')
 
     def __str__(self):

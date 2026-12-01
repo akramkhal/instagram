@@ -1,7 +1,8 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse
 from django.views.generic import ListView, CreateView, DetailView
-
+from django.shortcuts import get_object_or_404, redirect
+from django.views import View
 from webapp.forms import PostForm
 from webapp.models import Post
 
@@ -35,3 +36,19 @@ class PostCreateView(LoginRequiredMixin, CreateView):
 class PostDetailView(LoginRequiredMixin, DetailView):
     model = Post
     template_name = 'post_detail.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['is_liked'] = self.object.liked_by.filter(pk=self.request.user.pk).exists()
+        return context
+
+
+class LikeView(LoginRequiredMixin, View):
+    def post(self, request, *args, **kwargs):
+        post = get_object_or_404(Post, pk=kwargs['pk'])
+        if not post.liked_by.filter(pk=request.user.pk).exists():
+            post.liked_by.add(request.user)
+            post.likes_count += 1
+            post.save()
+        return redirect('webapp:post_detail', pk=post.pk)
+
