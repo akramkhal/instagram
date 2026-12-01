@@ -1,3 +1,7 @@
 from django.contrib import admin
+from webapp.models import Post
 
-# Register your models here.
+
+@admin.register(Post)
+class PostAdmin(admin.ModelAdmin):
+    list_display = ['id', 'author', 'description', 'likes_count', 'comments_count', 'created_at']

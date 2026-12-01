@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Публикация {{ post.author.username }}{% endblock %}
+{% block content %}
+    <div class="insta-card post-detail row g-0">
+        <div class="col-md-7 bg-black d-flex align-items-center">
+            <img src="{{ post.image.url }}" class="w-100" alt="{{ post.description|truncatechars:30 }}">
+        </div>
+        <div class="col-md-5 d-flex flex-column">
+            <header class="d-flex align-items-center gap-2 p-3 border-bottom">
+                {% if post.author.profile.avatar %}
+                    <img src="{{ post.author.profile.avatar.url }}" class="avatar avatar-sm" alt="{{ post.author.username }}">
+                {% endif %}
+                <span class="fw-semibold small">{{ post.author.username }}</span>
+            </header>
+            <div class="p-3 flex-grow-1 comments">
+                <p class="small"><span class="fw-semibold">{{ post.author.username }}</span> {{ post.description }}</p>
+            </div>
+            <div class="border-top p-3">
+                <p class="fw-semibold small mb-1">{{ post.likes_count }} отметок «Нравится»</p>
+                <p class="text-secondary text-uppercase mb-0" style="font-size: 0.65rem;">{{ post.created_at|date:'d.m.Y H:i' }}</p>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -6,6 +6,9 @@
         </a>
         {% if user.is_authenticated %}
             <div class="d-flex align-items-center gap-3 fs-5">
+                <a href="{% url 'webapp:post_create' %}" class="text-dark" title="Новая публикация">
+                    <i class="bi bi-plus-square"></i>
+                </a>
                 <form method="post" action="{% url 'accounts:logout' %}">
                     {% csrf_token %}
                     <button type="submit" class="btn btn-link text-dark p-0 fs-5" title="Выход">
