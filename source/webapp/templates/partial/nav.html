@@ -5,9 +5,16 @@
             <span class="insta-logo">Instagram</span>
         </a>
         {% if user.is_authenticated %}
+            <form class="d-none d-sm-block" action="{% url 'accounts:search' %}" method="get">
+                <input class="form-control form-control-sm insta-search" type="search" name="q"
+                       placeholder="Поиск" value="{{ request.GET.q }}">
+            </form>
             <div class="d-flex align-items-center gap-3 fs-5">
                 <a href="{% url 'webapp:post_create' %}" class="text-dark" title="Новая публикация">
                     <i class="bi bi-plus-square"></i>
+                </a>
+                <a href="{% url 'accounts:detail' user.pk %}" class="text-dark" title="Профиль">
+                    <i class="bi bi-person"></i>
                 </a>
                 <form method="post" action="{% url 'accounts:logout' %}">
                     {% csrf_token %}
