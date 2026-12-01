@@ -1,0 +1,20 @@
+{% if not fields_only %}
+    <form action="{{ action_url }}" method="post" enctype="{{ enctype|default:'application/x-www-form-urlencoded' }}">
+        {% csrf_token %}
+{% endif %}
+        {% for error in form.non_field_errors %}
+            <div class="alert alert-danger py-2">{{ error }}</div>
+        {% endfor %}
+        {% for field in form %}
+            <div class="mb-3">
+                {% if field.label %}<label for="{{ field.id_for_label }}" class="form-label small">{{ field.label }}</label>{% endif %}
+                {{ field }}
+                {% for error in field.errors %}
+                    <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+{% if not fields_only %}
+        <button type="submit" class="btn btn-primary w-100">{{ button_text|default:'Отправить' }}</button>
+    </form>
+{% endif %}
