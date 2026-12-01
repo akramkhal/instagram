@@ -1,0 +1,29 @@
+<article class="insta-card mb-4">
+    <header class="d-flex align-items-center gap-2 p-2">
+        <a href="{% url 'accounts:detail' post.author.pk %}">
+            {% if post.author.profile.avatar %}
+                <img src="{{ post.author.profile.avatar.url }}" class="avatar avatar-sm" alt="{{ post.author.username }}">
+            {% else %}
+                <span class="avatar avatar-sm avatar-empty"><i class="bi bi-person"></i></span>
+            {% endif %}
+        </a>
+        <a href="{% url 'accounts:detail' post.author.pk %}" class="fw-semibold text-dark text-decoration-none small">{{ post.author.username }}</a>
+    </header>
+    <a href="{% url 'webapp:post_detail' post.pk %}">
+        <img src="{{ post.image.url }}" class="w-100 post-image" alt="{{ post.description|truncatechars:30 }}">
+    </a>
+    <div class="p-3">
+        <div class="d-flex gap-3 fs-4 mb-1">
+            <a href="{% url 'webapp:post_detail' post.pk %}" class="text-dark"><i class="bi bi-heart"></i></a>
+            <a href="{% url 'webapp:post_detail' post.pk %}" class="text-dark"><i class="bi bi-chat"></i></a>
+        </div>
+        <p class="fw-semibold small mb-1">{{ post.likes_count }} отметок «Нравится»</p>
+        <p class="small mb-1"><span class="fw-semibold">{{ post.author.username }}</span> {{ post.description }}</p>
+        {% if post.comments_count %}
+            <a href="{% url 'webapp:post_detail' post.pk %}" class="small text-secondary text-decoration-none">
+                Посмотреть все комментарии ({{ post.comments_count }})
+            </a>
+        {% endif %}
+        <p class="text-secondary text-uppercase mb-0 mt-1" style="font-size: 0.65rem;">{{ post.created_at|timesince }} назад</p>
+    </div>
+</article>

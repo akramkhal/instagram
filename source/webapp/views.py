@@ -1,9 +1,18 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse
-from django.views.generic import CreateView, DetailView
+from django.views.generic import ListView, CreateView, DetailView
 
 from webapp.forms import PostForm
 from webapp.models import Post
+
+
+class IndexView(LoginRequiredMixin, ListView):
+    template_name = 'index.html'
+    context_object_name = 'posts'
+
+    def get_queryset(self):
+        subscriptions = self.request.user.profile.subscriptions.all()
+        return Post.objects.filter(author__in=subscriptions).order_by('-created_at')
 
 
 class PostCreateView(LoginRequiredMixin, CreateView):

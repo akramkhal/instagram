@@ -2,7 +2,8 @@ from django.contrib.auth import get_user_model, login
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.paginator import Paginator
 from django.db.models import Q
-from django.shortcuts import redirect
+from django.shortcuts import get_object_or_404, redirect
+from django.views import View
 from django.views.generic import CreateView, DetailView, ListView
 from accounts.forms import MyUserCreationForm, ProfileForm
 
@@ -45,7 +46,26 @@ class UserDetailView(LoginRequiredMixin, DetailView):
         kwargs['page_obj'] = page
         kwargs['posts'] = page.object_list
         kwargs['is_paginated'] = page.has_other_pages()
+        kwargs['is_subscribed'] = self.request.user.profile.subscriptions.filter(pk=self.object.pk).exists()
         return super().get_context_data(**kwargs)
+
+
+class SubscribeView(LoginRequiredMixin, View):
+    def post(self, request, *args, **kwargs):
+        target = get_object_or_404(get_user_model(), pk=kwargs['pk'])
+        me = request.user.profile
+        if target != request.user:
+            if me.subscriptions.filter(pk=target.pk).exists():
+                me.subscriptions.remove(target)
+                me.subscriptions_count -= 1
+                target.profile.subscribers_count -= 1
+            else:
+                me.subscriptions.add(target)
+                me.subscriptions_count += 1
+                target.profile.subscribers_count += 1
+            me.save()
+            target.profile.save()
+        return redirect('accounts:detail', pk=target.pk)
 
 
 class UserSearchView(LoginRequiredMixin, ListView):
