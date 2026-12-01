@@ -14,6 +14,16 @@
             </header>
             <div class="p-3 flex-grow-1 comments">
                 <p class="small"><span class="fw-semibold">{{ post.author.username }}</span> {{ post.description }}</p>
+                {% for comment in comments %}
+                    <p class="small mb-2">
+                        <a href="{% url 'accounts:detail' comment.author.pk %}" class="fw-semibold text-dark text-decoration-none">{{ comment.author.username }}</a>
+                        {{ comment.text }}
+                        <br><span class="text-secondary" style="font-size: 0.7rem;">{{ comment.created_at|timesince }} назад</span>
+                    </p>
+                {% empty %}
+                    <p class="small text-secondary">Комментариев пока нет.</p>
+                {% endfor %}
+
             </div>
             <div class="border-top p-3">
                 <div class="d-flex align-items-center gap-3 fs-4 mb-1">
@@ -30,6 +40,12 @@
                 <p class="fw-semibold small mb-1">{{ post.likes_count }} отметок «Нравится»</p>
                 <p class="text-secondary text-uppercase mb-0" style="font-size: 0.65rem;">{{ post.created_at|date:'d.m.Y H:i' }}</p>
             </div>
+            <form action="{% url 'webapp:comment_create' post.pk %}" method="post" class="d-flex border-top px-3 py-2">
+                {% csrf_token %}
+                {{ comment_form.text }}
+                <button type="submit" class="btn btn-link text-decoration-none fw-semibold small">Опубликовать</button>
+            </form>
+
         </div>
     </div>
 {% endblock %}

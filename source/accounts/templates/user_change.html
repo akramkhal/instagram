@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Редактировать профиль{% endblock %}
+{% block content %}
+    <div class="insta-card form-card p-4">
+        <h1 class="h5 mb-3">Редактировать профиль</h1>
+        <form action="{% url 'accounts:change' %}" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {% include 'partial/form.html' with form=form fields_only=True %}
+            {% include 'partial/form.html' with form=profile_form fields_only=True %}
+            <button type="submit" class="btn btn-primary w-100">Сохранить</button>
+        </form>
+        <a href="{% url 'accounts:detail' user_obj.pk %}" class="d-block text-center small mt-3">Назад к профилю</a>
+    </div>
+{% endblock %}

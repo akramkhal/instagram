@@ -1,0 +1,81 @@
+[
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$AdragTfZWpwiR4mtEdQXjk$rEiuP374Nr8Fr4v949oGCimTD9Jc5vT3LRE6FVv2YAQ=",
+    "last_login": "2026-12-01T12:30:51.150Z",
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-11-25T17:45:57.465Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$nGyHVrAuroR7OVfRq1VnLS$e8liCTfG4U98c8yRt34fuGjud19c6dBChY/XfPr2Oik=",
+    "last_login": "2026-12-01T12:35:58.759Z",
+    "is_superuser": false,
+    "username": "anna",
+    "first_name": "Alicia",
+    "last_name": "",
+    "email": "anna@mail.ru",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-01T12:35:56.648Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.profile",
+  "pk": 1,
+  "fields": {
+    "user": 1,
+    "avatar": "",
+    "about": null,
+    "phone": "",
+    "gender": "",
+    "posts_count": 0,
+    "subscriptions_count": 0,
+    "subscribers_count": 0,
+    "subscriptions": []
+  }
+},
+{
+  "model": "accounts.profile",
+  "pk": 2,
+  "fields": {
+    "user": 2,
+    "avatar": "avatars/alicia_2.jpg",
+    "about": "Я актриса",
+    "phone": "",
+    "gender": "female",
+    "posts_count": 1,
+    "subscriptions_count": 0,
+    "subscribers_count": 0,
+    "subscriptions": []
+  }
+},
+{
+  "model": "webapp.post",
+  "pk": 1,
+  "fields": {
+    "author": 2,
+    "image": "posts/alicia_1.jpg",
+    "description": "Работа",
+    "likes_count": 0,
+    "comments_count": 0,
+    "created_at": "2026-12-01T12:36:40.782Z",
+    "liked_by": []
+  }
+}
+]

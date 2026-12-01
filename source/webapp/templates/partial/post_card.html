@@ -26,4 +26,9 @@
         {% endif %}
         <p class="text-secondary text-uppercase mb-0 mt-1" style="font-size: 0.65rem;">{{ post.created_at|timesince }} назад</p>
     </div>
+    <form action="{% url 'webapp:comment_create' post.pk %}" method="post" class="d-flex border-top px-3 py-2">
+        {% csrf_token %}
+        <input type="text" name="text" class="form-control border-0 shadow-none px-0 small" placeholder="Добавьте комментарий..." required>
+        <button type="submit" class="btn btn-link text-decoration-none fw-semibold small">Опубликовать</button>
+    </form>
 </article>

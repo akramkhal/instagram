@@ -3,7 +3,7 @@ from django.urls import reverse
 from django.views.generic import ListView, CreateView, DetailView
 from django.shortcuts import get_object_or_404, redirect
 from django.views import View
-from webapp.forms import PostForm
+from webapp.forms import PostForm, CommentForm
 from webapp.models import Post
 
 
@@ -39,6 +39,8 @@ class PostDetailView(LoginRequiredMixin, DetailView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
+        context['comments'] = self.object.comments.order_by('created_at')
+        context['comment_form'] = CommentForm()
         context['is_liked'] = self.object.liked_by.filter(pk=self.request.user.pk).exists()
         return context
 
@@ -52,3 +54,24 @@ class LikeView(LoginRequiredMixin, View):
             post.save()
         return redirect('webapp:post_detail', pk=post.pk)
 
+
+class CommentCreateView(LoginRequiredMixin, CreateView):
+    form_class = CommentForm
+
+    def dispatch(self, request, *args, **kwargs):
+        self.post_obj = get_object_or_404(Post, pk=kwargs['pk'])
+        return super().dispatch(request, *args, **kwargs)
+
+    def form_valid(self, form):
+        form.instance.post = self.post_obj
+        form.instance.author = self.request.user
+        response = super().form_valid(form)
+        self.post_obj.comments_count += 1
+        self.post_obj.save()
+        return response
+
+    def form_invalid(self, form):
+        return redirect('webapp:post_detail', pk=self.post_obj.pk)
+
+    def get_success_url(self):
+        return reverse('webapp:post_detail', kwargs={'pk': self.post_obj.pk})
