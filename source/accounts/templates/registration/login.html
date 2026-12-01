@@ -4,12 +4,12 @@
     <div class="insta-card form-card p-4 text-center">
         <h1 class="insta-logo display-5 mb-4">Instagram</h1>
         {% if form.errors %}
-            <div class="alert alert-danger py-2 small">Неверный логин или пароль.</div>
+            <div class="alert alert-danger py-2 small">Неверный логин, email или пароль.</div>
         {% endif %}
         <form method="post">
             {% csrf_token %}
             <input type="text" name="username" class="form-control form-control-sm mb-2"
-                   placeholder="Логин" value="{{ form.username.value|default:'' }}" required autofocus>
+                   placeholder="Логин или email" value="{{ form.username.value|default:'' }}" required autofocus>
             <input type="password" name="password" class="form-control form-control-sm mb-3"
                    placeholder="Пароль" required>
             <button type="submit" class="btn btn-primary btn-sm w-100">Войти</button>

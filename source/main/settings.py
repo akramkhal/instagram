@@ -135,3 +135,4 @@ MEDIA_URL = "/uploads/"
 LOGIN_URL = "accounts:login"
 LOGIN_REDIRECT_URL = "webapp:index"
 LOGOUT_REDIRECT_URL = "accounts:login"
+AUTHENTICATION_BACKENDS = ["accounts.backends.EmailOrUsernameBackend"]
