@@ -14,10 +14,10 @@
     </a>
     <div class="p-3">
         <div class="d-flex gap-3 fs-4 mb-1">
-            <a href="{% url 'webapp:post_detail' post.pk %}" class="text-dark"><i class="bi bi-heart"></i></a>
+            {% include 'partial/like_button.html' %}
             <a href="{% url 'webapp:post_detail' post.pk %}" class="text-dark"><i class="bi bi-chat"></i></a>
         </div>
-        <p class="fw-semibold small mb-1">{{ post.likes_count }} отметок «Нравится»</p>
+        <p class="fw-semibold small mb-1"><span class="likes-count" data-post="{{ post.pk }}">{{ post.likes_count }}</span> отметок «Нравится»</p>
         <p class="small mb-1"><span class="fw-semibold">{{ post.author.username }}</span> {{ post.description }}</p>
         {% if post.comments_count %}
             <a href="{% url 'webapp:post_detail' post.pk %}" class="small text-secondary text-decoration-none">

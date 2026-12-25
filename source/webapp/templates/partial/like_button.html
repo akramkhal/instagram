@@ -1,0 +1,11 @@
+{% if request.user in post.liked_by.all %}
+    <button type="button" class="btn btn-link p-0 fs-4 text-danger like-button" title="Не нравится"
+            data-url="{% url 'api:post-like' post.pk %}" data-post="{{ post.pk }}" data-liked="true">
+        <i class="bi bi-heart-fill"></i>
+    </button>
+{% else %}
+    <button type="button" class="btn btn-link p-0 fs-4 text-dark like-button" title="Нравится"
+            data-url="{% url 'api:post-like' post.pk %}" data-post="{{ post.pk }}" data-liked="false">
+        <i class="bi bi-heart"></i>
+    </button>
+{% endif %}
