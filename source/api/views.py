@@ -1,5 +1,27 @@
+from rest_framework import viewsets
 from rest_framework.response import Response
 from rest_framework.views import APIView
+
+from api.serializers import PostSerializer
+from webapp.models import Post
+
+
+class PostViewSet(viewsets.ModelViewSet):
+    queryset = Post.objects.order_by('-created_at')
+    serializer_class = PostSerializer
+
+    def perform_create(self, serializer):
+        post = serializer.save(author=self.request.user)
+        profile = post.author.profile
+        profile.posts_count += 1
+        profile.save()
+
+    def perform_destroy(self, instance):
+        profile = instance.author.profile
+        instance.delete()
+        if profile.posts_count > 0:
+            profile.posts_count -= 1
+            profile.save()
 
 
 class LogoutView(APIView):
