@@ -1,7 +1,9 @@
 from rest_framework import viewsets
+from rest_framework.permissions import IsAuthenticated, SAFE_METHODS
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from api.permissions import IsAuthor
 from api.serializers import PostSerializer
 from webapp.models import Post
 
@@ -9,6 +11,13 @@ from webapp.models import Post
 class PostViewSet(viewsets.ModelViewSet):
     queryset = Post.objects.order_by('-created_at')
     serializer_class = PostSerializer
+
+    def get_permissions(self):
+        if self.request.method in SAFE_METHODS:
+            return []
+        if self.action in ['update', 'partial_update', 'destroy']:
+            return [IsAuthenticated(), IsAuthor()]
+        return [IsAuthenticated()]
 
     def perform_create(self, serializer):
         post = serializer.save(author=self.request.user)
